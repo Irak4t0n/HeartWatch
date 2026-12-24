@@ -40,5 +40,10 @@ class EcgTest {
             if (kind == "even") assertEquals(0, n[Verdict.UNEVEN] ?: 0)
         }
     }
+    @Test fun sensorSettlingIsNotABeat() {
+        // Seen on the watch: a spike in the first second was counted as a heartbeat
+        repeat(50) { val e = ecg("even", .5); val at = 150 + rnd.nextInt(300); for (k in -6..6) e[at + k] += (.7 * exp(-(k / 3.0) * (k / 3.0))).toFloat()
+            assertEquals(Verdict.EVEN, EcgCheck.analyze(e).verdict) }
+    }
     @Test fun nothingTouched() = assertEquals(Verdict.UNREADABLE, EcgCheck.analyze(FloatArray(15000)).verdict)
 }

@@ -42,6 +42,7 @@ enum class Look(val title: String, val light: Int, val deep: Int) {
                 OFF -> "Tap Start"
                 REGULAR -> bpm ?: "right now"
                 CHECKING -> bpm ?: when (status) {
+                    "Charging" -> "On charger"
                     "No recent reading" -> "Tap Check now"
                     "Starting…", "Connecting…" -> "Connecting"
                     else -> "In background"

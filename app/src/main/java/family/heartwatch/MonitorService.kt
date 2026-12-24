@@ -56,7 +56,7 @@ class MonitorService : Service() {
             show("Checking…")
             connect()
         } else {
-            if (byHand) { warned = false; tries = MAX_TRIES }
+            if (byHand) { warned = false; tries = MAX_TRIES; lastUsable = System.currentTimeMillis() }
             tick()
         }
         scheduleTick()
@@ -109,7 +109,7 @@ class MonitorService : Service() {
         val live = points.size == 1
         val last = points.last()
         val pulse: Int = last.getValue(ValueKey.HeartRateSet.HEART_RATE) ?: 0
-        if (pulse in 30..220 && last.getValue(ValueKey.HeartRateSet.HEART_RATE_STATUS) == 1 && store.status.startsWith("Checking"))
+        if (pulse in 30..220 && last.getValue(ValueKey.HeartRateSet.HEART_RATE_STATUS) == 1 && (store.status.startsWith("Checking") || store.status == "Charging" || store.status == "No recent reading"))
             "Checking… · $pulse bpm".let { if (it != store.status) show(it) }
         for (p in points) {
             val steady = !live || p.getValue(ValueKey.HeartRateSet.HEART_RATE_STATUS) == 1
@@ -149,6 +149,12 @@ class MonitorService : Service() {
     /** Every half hour: reconnect if needed and never let silence look like good news. */
     private fun tick() {
         if (tracker == null) connect() else tracker?.flush()
+        // On the charger it is off her wrist, so there is nothing to warn about
+        if (getSystemService(android.os.BatteryManager::class.java)?.isCharging == true) {
+            lastUsable = System.currentTimeMillis()
+            if (!store.status.startsWith("Not checking")) show("Charging")
+            return
+        }
         val quiet = System.currentTimeMillis() - lastUsable
         if (quiet > RhythmTracker.HOUR / 2) show("No recent reading")
         if (quiet > 3 * RhythmTracker.HOUR && !warned)

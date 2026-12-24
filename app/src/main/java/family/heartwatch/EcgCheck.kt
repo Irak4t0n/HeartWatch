@@ -33,7 +33,7 @@ object EcgCheck {
         val limit = tops[tops.size / 2] * .10
         if (limit < 1e-9) return unreadable()
         val peaks = ArrayList<Int>()
-        var i = HZ / 5
+        var i = 2 * HZ                                         // the first beats are distorted while the sensor settles
         while (i < energy.size - HZ / 5) {
             if (energy[i] > limit) {
                 var end = i; while (end < energy.size - HZ / 5 && energy[end] > limit) end++
