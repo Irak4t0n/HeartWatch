@@ -35,6 +35,25 @@ Samsung's SDK is not included. Its data is for fitness and wellness only, its de
 
 Tap **Check now** and rest a finger lightly on the top button for 30 seconds. The watch's ECG sensor times each beat and the app answers Even, Uneven, Not sure or No clear reading. It looks at beat timing only, for those 30 seconds only. The last five traces are kept privately on the watch.
 
+## Use your own picture as the icon
+
+The app comes with a plain heart. To use your own photo or logo on your copy:
+
+1. Make a square picture, 432 x 432 pixels, saved as `icon_photo.png`. The watch crops it to a circle, so keep faces or the logo inside the middle two-thirds.
+2. Put it in `app/src/debug/res/drawable-nodpi/` (create the folders).
+3. Create `app/src/debug/res/mipmap-anydpi/ic_launcher.xml` with:
+
+   ```xml
+   <?xml version="1.0" encoding="utf-8"?>
+   <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+       <background android:drawable="@android:color/black" />
+       <foreground android:drawable="@drawable/icon_photo" />
+   </adaptive-icon>
+   ```
+4. Build and install again.
+
+Git ignores `app/src/debug/`, so your picture stays on your computer.
+
 ## Limits
 
 - Tested on simulated heartbeats only. Real accuracy is unknown.
