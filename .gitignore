@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+
+# Samsung's SDK may not be redistributed
+*.aar
+
+# Personal icon photo, used only in local debug builds
+app/src/debug/
+
+# Heart recordings never belong here
+*.csv
+ecg-*.txt
