@@ -61,3 +61,7 @@ Git ignores `app/src/debug/`, so your picture stays on your computer.
 - "Regular" does not rule out AFib. It is not a diagnosis and is no reason to change medicine or skip a doctor.
 
 Thresholds are in `Rhythm.kt`. Run the logic tests with `./gradlew test`.
+
+## License
+
+MIT, see `LICENSE`. It covers this code only, not Samsung's SDK, which has its own terms. The MIT license does not make this a medical device or give regulatory or Samsung approval.
